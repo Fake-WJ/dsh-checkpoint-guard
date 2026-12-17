@@ -1,0 +1,50 @@
+{
+  "name": "dsh-checkpoint-guard",
+  "version": "0.1.0",
+  "description": "Per-turn checkpoints, change guards and human review logs for DeepSeek Harness",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core.js",
+    "./client": "./client/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "client",
+    "cordis.patch.yml",
+    "docs",
+    "examples"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.20.0",
+    "dsh": ">=0.3.0-rc.3 <0.4.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js",
+    "bench": "node examples/bench.js"
+  },
+  "repository": "github:Fake-WJ/dsh-checkpoint-guard",
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-commands": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
+    "prettier": "3.6.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

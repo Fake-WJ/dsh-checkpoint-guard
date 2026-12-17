@@ -1,0 +1,12 @@
+- insert:
+    - id: dsh-checkpoint-guard
+      name: dsh-checkpoint-guard
+      config:
+        enabled: true
+        autoCheckpoint: true
+        maxCheckpoints: 30
+        storage: auto
+        guards:
+          protectedPaths: ["src/model/**", "src/application/**", "src/commands/**"]
+          maxFilesPerTurn: 8
+          confirmCommands: ["rm -rf", "git reset --hard", "git push --force"]
